@@ -14,6 +14,21 @@ return {
             },
           },
         },
+        lua_ls = {
+          settings = {
+            Lua = {
+              runtime = { version = "LuaJIT" },
+              workspace = {
+                checkThirdParty = false,
+                library = { vim.env.VIMRUNTIME },
+              },
+              diagnostics = { globals = { "vim" } },
+              telemetry = { enable = false },
+              completion = { callSnippet = "Replace" },
+              hint = { enable = true, setType = true },
+            },
+          },
+        },
       },
     },
   },
