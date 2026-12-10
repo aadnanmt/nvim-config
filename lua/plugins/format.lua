@@ -12,17 +12,17 @@ return {
         lua = { "stylua" },
         sh = { "shfmt" },
         bash = { "shfmt" },
-        javascript = { "prettier", "eslint", "deno_fmt" },
-        typescript = { "prettier", "eslint", "deno_fmt" },
-        javascriptreact = { "prettier", "eslint", "deno_fmt" },
-        typescriptreact = { "prettier", "eslint", "deno_fmt" },
-        html = { "prettier" },
-        css = { "prettier" },
-        json = { "prettier" },
-        jsonc = { "prettier" },
-        markdown = { "prettier" },
-        yaml = { "prettier" },
-        astro = { "prettier" },
+        javascript = { "biome", "prettier", "eslint", "deno_fmt" },
+        typescript = { "biome", "prettier", "eslint", "deno_fmt" },
+        javascriptreact = { "biome", "prettier", "eslint", "deno_fmt" },
+        typescriptreact = { "biome", "prettier", "eslint", "deno_fmt" },
+        html = { "biome", "prettier" },
+        css = { "biome", "prettier" },
+        json = { "biome", "prettier" },
+        jsonc = { "biome", "prettier" },
+        markdown = { "biome", "prettier" },
+        yaml = { "yamllint" },
+        astro = { "biome", "prettier" },
         toml = { "taplo" },
       },
       formatters = {
@@ -69,6 +69,11 @@ return {
           args = { "fmt", "--ext", "$FILENAME" },
           require_cwd = function(ctx)
             return has_config(ctx, { "deno.json", "deno.jsonc" })
+          end,
+        },
+        biome = {
+          require_cwd = function(ctx)
+            return has_config(ctx, { "biome.json", "biome.jsonc" })
           end,
         },
       },
